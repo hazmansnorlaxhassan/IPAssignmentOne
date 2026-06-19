@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dragon Family Personal Financial Management Dashboard</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="Visualise, plan, and optimize your income, savings goals, and expenses with Personal Budget's beautiful personal financial dashboard.">
+  <meta name="keywords" content="DRAGON FAMILY PERSONAL FINANCE PLANNER">
+  <meta name="author" content="Hazman Hassan">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Hidden checkbox for Pure CSS Light/Dark Theme Switch -->
+  <input type="checkbox" id="theme-toggle" class="theme-toggle-checkbox">
+
+  <div class="app-container">
+
+    <!-- ==========================================
+         HEADER & NAVIGATION
+         ========================================== -->
+    <header>
+      <div class="max-width-wrapper">
+        <!-- Logo Visual Component -->
+        <a href="#dashboard" class="logo-container" aria-label="Apex Budget Home">
+
+          <div class="logo-text">
+            DRAGON FAMILY PERSONAL FINANCIAL PLANNER
+            <span class="logo-subtext">Wealth Planner</span>
+          </div>
+        </a>
+
+        <!-- Flexbox Navigation Bar -->
+        <nav aria-label="Main Navigation">
+          <ul class="nav-links">
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#transactions">Transactions</a></li>
+            <li><a href="#budget">Budget Planner</a></li>
+            <li><a href="#tips">Saving Tips</a></li>
+          </ul>
+
+          <!-- Theme switcher trigger using standard HTML label linked to checkbox -->
+          <label for="theme-toggle" class="theme-switch-label" title="Toggle Light/Dark Theme">
+            <span>☀️</span>
+            <div class="toggle-knob" aria-hidden="true"></div>
+            <span>🌙</span>
+          </label>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         MAIN DASHBOARD
+         ========================================== -->
+    <main class="max-width-wrapper">
+
+      <!-- SECTION 1: FINANCIAL SUMMARY CARDS -->
+      <section id="dashboard" aria-label="Financial Metrics Summary">
+        <div class="section-header">
+          <h1 class="section-title">Financial Summary</h1>
+        </div>
+
+        <div class="summary-cards-container">
+          <!-- Card 1: Total Balance -->
+          <article class="card summary-card balance">
+            <div class="card-header-flex">
+              <span class="card-title">Total Balance</span>
+              <div class="card-icon" aria-hidden="true">💼</div>
+            </div>
+            <div class="card-value" id="total-balance-value">$24,850.00</div>
+            <div class="card-footer-flex">
+              <span class="trend-badge positive" aria-label="Increase of 12.4%">
+                ↑ 12.4%
+              </span>
+              <span>vs last month</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Monthly Income -->
+          <article class="card summary-card income">
+            <div class="card-header-flex">
+              <span class="card-title">Monthly Income</span>
+              <div class="card-icon" aria-hidden="true">📥</div>
+            </div>
+            <div class="card-value">$6,200.00</div>
+            <div class="card-footer-flex">
+              <span class="trend-badge positive" aria-label="Increase of 5.2%">
+                ↑ 5.2%
+              </span>
+              <span>active payroll</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Monthly Expenses -->
+          <article class="card summary-card expenses">
+            <div class="card-header-flex">
+              <span class="card-title">Monthly Expenses</span>
+              <div class="card-icon" aria-hidden="true">📤</div>
+            </div>
+            <div class="card-value" id="monthly-expenses-value">$3,480.00</div>
+            <div class="card-footer-flex">
+              <span class="trend-badge negative" aria-label="Decrease of 2.1%">
+                ↓ 2.1%
+              </span>
+              <span>outflows tracked</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Savings Goal (Visual Progress Tracking) -->
+          <article class="card summary-card savings">
+            <div class="card-header-flex">
+              <span class="card-title">Savings Goal</span>
+              <div class="card-icon" aria-hidden="true">🎯</div>
+            </div>
+            <div class="card-value" aria-label="15,000 dollars saved of 22,000 dollar goal">$15,000.00</div>
+
+            <!-- Progress Tracker Graphic component -->
+            <div class="progress-container">
+              <div class="progress-info">
+                <span>Target: $22,000.00</span>
+                <span>68%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-bar" style="width: 68%;" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 2 & 3: RECENT TRANSACTIONS & BUDGET PLANNER FORM -->
+      <div class="dashboard-grid-two-column">
+
+        <!-- Recent Transactions -->
+        <section id="transactions" class="card table-card" aria-label="Recent Transactions Ledger">
+          <div class="section-header">
+            <h2 class="section-title">Recent Transactions</h2>
+
+          </div>
+
+          <div class="table-responsive-wrapper">
+            <!-- Modern semantic HTML5 table -->
+            <table class="transaction-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="transaction-history-body">
+                <tr>
+                  <td data-label="Date">May 24, 2026</td>
+                  <td data-label="Description">Premium Grocery Store</td>
+                  <td data-label="Category"><span class="category-badge">Food</span></td>
+                  <td data-label="Amount" class="amount-text negative">-$142.50</td>
+                </tr>
+                <tr>
+                  <td data-label="Date">May 23, 2026</td>
+                  <td data-label="Description">Salary Monthly Payout</td>
+                  <td data-label="Category"><span class="category-badge">Income</span></td>
+                  <td data-label="Amount" class="amount-text positive">+$5,800.00</td>
+                </tr>
+                <tr>
+                  <td data-label="Date">May 21, 2026</td>
+                  <td data-label="Description">Urban Coffee Roasters</td>
+                  <td data-label="Category"><span class="category-badge">Dining</span></td>
+                  <td data-label="Amount" class="amount-text negative">-$12.80</td>
+                </tr>
+                <tr>
+                  <td data-label="Date">May 18, 2026</td>
+                  <td data-label="Description">Smart Gym Subscription</td>
+                  <td data-label="Category"><span class="category-badge">Health</span></td>
+                  <td data-label="Amount" class="amount-text negative">-$45.00</td>
+                </tr>
+                <tr>
+                  <td data-label="Date">May 15, 2026</td>
+                  <td data-label="Description">Freelance Web Development</td>
+                  <td data-label="Category"><span class="category-badge">Income</span></td>
+                  <td data-label="Amount" class="amount-text positive">+$400.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Budget Planner Form -->
+        <section id="budget" class="card" aria-label="Monthly Budget Planner">
+          <div class="section-header">
+            <h2 class="section-title">Budget Planner</h2>
+
+          </div>
+
+          <!-- HTML5 Form with complete semantic controls -->
+          <form class="budget-form" action="#" method="POST">
+
+            <!-- Category dropdown selection -->
+            <div class="form-group">
+              <label for="budget-category">Budget Category</label>
+              <select id="budget-category" name="category" required>
+                <option value="" disabled selected>Choose a category...</option>
+                <option value="housing">Housing &amp; Rent</option>
+                <option value="utilities">Utilities &amp; Bills</option>
+                <option value="groceries">Groceries &amp; Food</option>
+                <option value="dining">Dining &amp; Coffee</option>
+                <option value="entertainment">Entertainment &amp; Leisure</option>
+                <option value="health">Health &amp; Fitness</option>
+                <option value="savings">Direct Savings</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="budget-title">Allocation Title</label>
+              <input type="text" id="budget-title" name="title" placeholder="e.g. Rent Payment" required>
+            </div>
+
+
+            <!-- Allocated amount number input -->
+            <div class="form-group">
+              <label for="allocated-amount">Allocated Amount ($)</label>
+              <input type="number" id="allocated-amount" name="amount" min="1" step="0.01" placeholder="e.g. 500.00"
+                required>
+            </div>
+
+            <!-- Month picker input -->
+            <div class="form-group">
+              <label for="target-month">Target Month</label>
+              <input type="month" id="target-month" name="month" value="2026-05" required>
+            </div>
+
+            <!-- Submit trigger button -->
+            <button type="submit" class="btn-submit" id="submit-budget">
+              Create Allocation
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Debt Payment Planner -->
+        <section id="debt" class="card" aria-label="Debt Payment Planner">
+          <div class="section-header">
+            <h2 class="section-title">Debt Payment Planner</h2>
+
+          </div>
+
+          <form class="debt-form" id="debt-payment-form" onsubmit="return false;">
+            <!-- Debt Account Name -->
+            <div class="form-group">
+              <label for="debt-account">Debt Account Name</label>
+              <input type="text" id="debt-account" placeholder="e.g. Visa Credit Card" required>
+            </div>
+
+            <!-- Outstanding Balance Input -->
+            <div class="form-group">
+              <label for="debt-outstanding-amount">Current Outstanding Balance ($)</label>
+              <input type="number" id="debt-outstanding-amount" min="0.01" step="0.01" placeholder="e.g. 2400.00"
+                required>
+            </div>
+
+            <!-- Amount to Pay -->
+            <div class="form-group">
+              <label for="debt-pay-amount">Amount to Pay ($)</label>
+              <input type="number" id="debt-pay-amount" min="0.01" step="0.01" placeholder="e.g. 200.00" required>
+            </div>
+
+            <!-- Cash / Money Entered -->
+            <div class="form-group">
+              <label for="debt-money-provided">Money Provided / Paid ($)</label>
+              <input type="number" id="debt-money-provided" min="0.01" step="0.01" placeholder="e.g. 250.00" required>
+            </div>
+
+            <!-- Process Payment Button -->
+            <button type="submit" class="btn-submit" id="submit-debt-payment">
+              Process Debt Payment
+              <span aria-hidden="true">💸</span>
+            </button>
+          </form>
+
+          <!-- Glassmorphic Calculated Result Panel (Initially Hidden/Collapsed) -->
+          <div class="debt-result-panel" id="debt-result-panel" style="display: none;">
+            <div class="result-header">
+              <span class="result-status-badge" id="debt-status-badge">Partial Payment</span>
+            </div>
+            <div class="result-grid">
+              <div class="result-item">
+                <span class="result-label">Applied Payment:</span>
+                <span class="result-value positive" id="result-applied-payment">$0.00</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Change Returned:</span>
+                <span class="result-value" id="result-change-returned">$0.00</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Remaining Debt:</span>
+                <span class="result-value warning" id="result-remaining-debt">$0.00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SECTION 4: SAVING TIPS SECTION -->
+      <section id="tips" aria-label="Saving Tips and Strategies">
+        <div class="section-header">
+          <h2 class="section-title">Smart Financial Tips</h2>
+
+        </div>
+
+        <div class="tips-grid">
+
+          <!-- Tip Card 1: 50/30/20 -->
+          <article class="card tip-card t1">
+            <div class="tip-header">
+              <div class="tip-badge" aria-hidden="true">📊</div>
+              <h3 class="tip-title">The 50/30/20 Formula</h3>
+            </div>
+            <p class="tip-description">
+              A straightforward budgeting guideline that helps split your post-tax monthly income into three distinct
+              operational buckets:
+            </p>
+            <ul class="tip-list">
+              <li><strong>50% for Needs:</strong> Rent, utilities, and essential food items.</li>
+              <li><strong>30% for Wants:</strong> Dining out, subscription plans, and leisure.</li>
+              <li><strong>20% for Savings:</strong> Investment funds and debt clearance.</li>
+            </ul>
+          </article>
+
+          <!-- Tip Card 2: Emergency Fund -->
+          <article class="card tip-card t2">
+            <div class="tip-header">
+              <div class="tip-badge" aria-hidden="true">🛡️</div>
+              <h3 class="tip-title">Emergency Buffer reserves</h3>
+            </div>
+            <p class="tip-description">
+              Secure peace of mind and insulate yourself against sudden financial shocks like medical events or auto
+              repairs:
+            </p>
+            <ul class="tip-list">
+              <li>Target <strong>3 to 6 months</strong> of vital expenses.</li>
+              <li>Keep it in a high-yield, liquid savings account.</li>
+              <li>Never use these reserves for discretionary holiday shopping.</li>
+            </ul>
+          </article>
+
+          <!-- Tip Card 3: Automation -->
+          <article class="card tip-card t3">
+            <div class="tip-header">
+              <div class="tip-badge" aria-hidden="true">🤖</div>
+              <h3 class="tip-title">Automated Micro-Savings</h3>
+            </div>
+            <p class="tip-description">
+              Eliminate human friction and emotion by configuring automatic transfers that trigger the moment you get
+              paid:
+            </p>
+            <ul class="tip-list">
+              <li>Deploy automatic drafts on salary day directly.</li>
+              <li>Activate transaction round-ups on debit cards.</li>
+              <li>Begin with humble limits and scale upward by 1% each quarter.</li>
+            </ul>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <br>
+
+    <!-- ==========================================
+         FOOTER & ARCHITECTURAL DOCUMENTATION
+         ========================================== -->
+    <footer id="contact">
+      <div class="max-width-wrapper">
+        <div class="footer-grid">
+
+          <!-- Column 1: Branding -->
+          <div class="footer-brand">
+            <div class="logo-container">
+
+              <span class="logo-text" style="font-size: 1.1rem; display: inline;">DRAGON FAMILY PERSONAL FINANCIAL
+                PLANNER</span>
+            </div>
+            <p>
+              Elevating client-side user experience with standard, highly responsive, semantic financial structures.
+            </p>
+          </div>
+
+          <!-- Column 2: Navigation Links -->
+          <div>
+            <h4 class="footer-section-title">Quick Navigation</h4>
+            <ul class="footer-links">
+              <li><a href="#dashboard">Dashboard Analytics</a></li>
+              <li><a href="#transactions">Transaction Ledger</a></li>
+              <li><a href="#budget">Allocation Planner</a></li>
+              <li><a href="#tips">Savings Strategies</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Contact Info -->
+          <!--<div>
+            <h4 class="footer-section-title">Contact Office</h4>
+            <div class="contact-info">
+              <div class="contact-item">
+                <span aria-hidden="true">✉️</span>
+                <a href="mailto:support@apexbudget.com">support@apexbudget.com</a>
+              </div>
+              <div class="contact-item">
+                <span aria-hidden="true">📍</span>
+                <span>UNITAR Financial Tower, KL, Malaysia</span>
+              </div>
+              <div class="contact-item">
+                <span aria-hidden="true">📞</span>
+                <span>+60 3-7627 7200</span>
+              </div>
+            </div>
+          </div>-->
+
+        </div>
+
+        <!-- Footer Bottom Row -->
+        <div class="footer-bottom">
+          <p>&copy; Hazman Hassan 2026</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript Application Logic -->
+  <script src="app.js"></script>
+</body>
+
+</html>
